@@ -17,7 +17,7 @@ function onCreatePost()
     for i = 0, getProperty('strumLineNotes.length') - 1 do
         xshake = getPropertyFromGroup('strumLineNotes', i, 'x')
         yshake = getPropertyFromGroup('strumLineNotes', i, 'y')
-        table.insert(anchorpos, {xshake,yshake})
+        table.insert(anchorpos, {xshake, yshake})
     end
     table.insert(dadPos, {getProperty('dad.x'), getProperty('dad.y')})
     table.insert(bfPos, {getProperty('boyfriend.x'), getProperty('boyfriend.y')})
@@ -35,6 +35,8 @@ function onEvent(name, value1, value2)
             if status and intensity then
                 if string.lower(status) == "on" then
                     oppIntensity = tonumber(intensity) or 0
+                elseif string.lower(status) == "off" then
+                    wasShake = true
                 end
             else
                 -- Fallback for simple numeric values
@@ -49,6 +51,8 @@ function onEvent(name, value1, value2)
             if status and intensity then
                 if string.lower(status) == "on" then
                     playerIntensity = tonumber(intensity) or 0
+                elseif string.lower(status) == "off" then
+                    wasShake = true
                 end
             else
                 -- Fallback for simple numeric values
@@ -82,7 +86,7 @@ function onUpdate(elapsed)
                     shouldShake = true
                     intensity = oppIntensity
                 end
-            -- Value 2: Player On/Off, Intensity  
+            -- Value 2: Player On/Off, Intensity
             else
                 if playerIntensity > 0 then
                     shouldShake = true
@@ -112,7 +116,7 @@ function noteTween4(time)
     local rsp2 = rsp0 / 8
     local rsp3 = rsp0 / 4
 
-    for i = 0,7 do
+    for i = 0, 7 do
         if i < 4 then
             setPropertyFromGroup("strumLineNotes", i, "x", screenWidth / 2 - offset + math.cos(rsp0 + pi * i * 0.5) * 250)
             setPropertyFromGroup("strumLineNotes", i, "y", screenHeight / 2 - offset + math.sin(rsp0 + pi * i * 0.5) * 250)

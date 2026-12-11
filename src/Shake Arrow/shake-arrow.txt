@@ -1,2 +1,4 @@
 Value 1: Opponent On/Off, Indensity
 Value 2: Player On/Off, Indensity
+
+Leave one of 2 values empty to automatically disable shake
